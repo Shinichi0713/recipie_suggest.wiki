@@ -181,3 +181,25 @@ fetch("https://example.com/api/endpoint")
   });
 ```
 fetch()の引数にはアクセスしたいURLを指定します。そしてレスポンスが返ってきたら、then()に記述したコールバック関数で処理を行います。
+
+
+バックエンド側でファイルを取得する
+fetchでsubmitしたデータをバックエンド側で取得する。
+コードは以下の通り。fetchとの整合をとるように実装する。
+
+```
+@app.route('/upload', methods=['POST'])
+def upload_file():
+    if 'file' not in request.files:
+        return jsonify({'error': 'No file part'}), 400
+    
+    file = request.files['file']
+    
+    if file.filename == '':
+        return jsonify({'error': 'No selected file'}), 400
+    
+    if file:
+        filepath = os.path.join(app.config['UPLOAD_FOLDER'], file.filename)
+        file.save(filepath)
+        return jsonify({'message': 'File uploaded successfully!'}), 200
+```
