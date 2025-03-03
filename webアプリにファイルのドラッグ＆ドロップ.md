@@ -8,6 +8,7 @@ webアプリにファイルのドラッグ＆ドロップが出来る機能を�
 
 1. <p>タグを用意
 2. pタグの要素に対して addEventListener(eventName, preventDefaults, false) により　['dragenter', 'dragover', 'dragleave', 'drop']　のイベントに応じて関数定義。ドラッグ＆ドロップ操作中にデフォルトのブラウザの動作を防ぐために使用されます。
+3. 
 
 ```html
 <!DOCTYPE html>
@@ -134,3 +135,31 @@ def upload_file():
 if __name__ == '__main__':
     app.run(debug=True)
 ```
+
+
+## 個々の関数の処理
+1. 初期設定
+```python
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+```
+
+デフォルトの動作を防ぐ:
+e.preventDefault()は、ブラウザがそのイベントに対して通常行うデフォルトの処理をキャンセルします。例えば、ファイルをドラッグ＆ドロップする際にブラウザがファイルを新しいタブで開こうとする動作などが該当します。
+イベントのバブリングを防ぐ:
+e.stopPropagation()は、そのイベントが他の親要素にバブリング（伝播）するのを防ぎます。これにより、イベントが意図しない他のイベントリスナーに影響を与えるのを防ぎます。
+
+
+2. アップロード
+ドラッグ＆ドロップで受け取ったファイルをサーバーにアップロードするための処理
+
+fetch APIを使用してファイルをサーバーに送信
+```
+fetch(url, {
+        method: 'POST',  // HTTPメソッドをPOSTに設定
+        body: formData  // リクエストボディにFormDataを設定
+    })
+```
+
