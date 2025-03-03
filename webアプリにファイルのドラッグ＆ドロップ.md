@@ -1,8 +1,13 @@
 ## やりたいこと
 webアプリにファイルのドラッグ＆ドロップが出来る機能を実装したい
 
+![image](https://github.com/user-attachments/assets/de64b083-491c-44b8-a9e1-05c8316520df)
+
+
 ## 実装コード
 
+1. <p>タグを用意
+2. pタグの要素に対して addEventListener(eventName, preventDefaults, false) により　['dragenter', 'dragover', 'dragleave', 'drop']　のイベントに応じて関数定義。ドラッグ＆ドロップ操作中にデフォルトのブラウザの動作を防ぐために使用されます。
 
 ```html
 <!DOCTYPE html>
