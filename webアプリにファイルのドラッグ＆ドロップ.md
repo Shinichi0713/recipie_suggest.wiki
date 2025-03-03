@@ -8,7 +8,11 @@ webアプリにファイルのドラッグ＆ドロップが出来る機能を�
 
 1. <p>タグを用意
 2. pタグの要素に対して addEventListener(eventName, preventDefaults, false) により　['dragenter', 'dragover', 'dragleave', 'drop']　のイベントに応じて関数定義。ドラッグ＆ドロップ操作中にデフォルトのブラウザの動作を防ぐために使用されます。
-3. 
+3. fetch()でHTTPリクエストを送信
+Promiseが返される（通信完了まで待機）
+レスポンスが返ってきたら、.then() の処理を実行
+成功すれば.then()の引数で結果を受け取る
+失敗すれば.catch()に処理が移る
 
 ```html
 <!DOCTYPE html>
